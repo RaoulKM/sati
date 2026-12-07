@@ -1,0 +1,120 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { values, visionGoals } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "À propos",
+  description: "SATI SARL, Société Africaine de Transformation Industrielle : notre expertise, notre mission, notre vision et nos valeurs.",
+};
+
+const gallery = [
+  { src: "/images/poussins2.jpg", alt: "Caisse à poussins en usage", w: 501, h: 451 },
+  { src: "/images/plaques2.jpg", alt: "Plaques de carton en sortie de ligne", w: 454, h: 584 },
+  { src: "/images/carton-landing.jpg", alt: "Caisses en carton ondulé", w: 447, h: 447 },
+  { src: "/images/produits/barquette.jpg", alt: "Barquettes de canettes", w: 836, h: 858 },
+];
+
+export default function AProposPage() {
+  return (
+    <>
+      <section className="hero-curve bg-navy text-white">
+        <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-4 px-8 pb-28 pt-14 text-center">
+          <Image src="/images/sati-logo.png" alt="Logo SATI" width={120} height={120} />
+          <span className="kicker text-sati-blue">Accueil / À propos</span>
+          <h1 className="max-w-[900px] text-5xl font-extrabold md:text-[56px]">
+            <span className="text-sati-magenta">S</span>ociété <span className="text-sati-magenta">A</span>fricaine de{" "}
+            <span className="text-sati-magenta">T</span>ransformation <span className="text-sati-magenta">I</span>ndustrielle
+          </h1>
+          <p className="max-w-[720px] text-lg leading-relaxed text-[#D5DBEA]">
+            Spécialiste de la conception et de la fabrication d&apos;emballages en carton ondulé, au service des entreprises
+            exigeantes en protection, logistique et valorisation de leurs produits.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-12 px-8 py-20">
+        <Image
+          src="/images/atelier.jpg"
+          alt="Machine de transformation du carton en activité"
+          width={1100}
+          height={614}
+          className="h-[440px] min-w-0 max-w-full flex-[1_1_480px] rounded-[28px] object-cover"
+        />
+        <div className="flex flex-[1_1_440px] flex-col gap-4">
+          <h2 className="text-[44px] font-bold">
+            Notre <span className="text-green-ink">expertise</span>
+          </h2>
+          <p className="leading-loose text-ink">
+            Forte de son expertise industrielle et de sa maîtrise des procédés de transformation du carton, SATI SARL
+            accompagne l&apos;agroalimentaire, l&apos;industrie, la logistique, l&apos;archivage, le transport et
+            l&apos;agriculture.
+          </p>
+          <p className="leading-loose text-ink">
+            Nos bureaux sont à Akwa, à côté du palais Dika, et notre usine de transformation à Yato.
+          </p>
+          <div className="mt-1.5 grid grid-cols-3 gap-3">
+            <div className="rounded-[18px] bg-mist p-4 text-center">
+              <span className="font-display text-[34px] text-sati-red">2019</span>
+              <br />
+              <span className="text-[13px] text-muted">création [à confirmer]</span>
+            </div>
+            <div className="rounded-[18px] bg-mist p-4 text-center">
+              <span className="font-display text-[34px] text-green-ink">9</span>
+              <br />
+              <span className="text-[13px] text-muted">familles de produits</span>
+            </div>
+            <div className="rounded-[18px] bg-mist p-4 text-center">
+              <span className="font-display text-[34px] text-blue-ink">ISO</span>
+              <br />
+              <span className="text-[13px] text-muted">9001:2015 · SGS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-mist">
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-7 px-8 py-20">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="flex flex-col gap-3 rounded-[28px] bg-navy p-9 text-white">
+              <span className="kicker text-sati-yellow">Mission</span>
+              <h2 className="text-3xl font-bold">
+                Apporter à chaque client des solutions d&apos;emballage fiables, résistantes et optimisées.
+              </h2>
+              <p className="text-[15px] leading-relaxed text-[#D5DBEA]">Tout en garantissant un excellent rapport qualité-prix.</p>
+            </div>
+            <div className="flex flex-col gap-3 rounded-[28px] bg-green-ink p-9 text-white">
+              <span className="kicker text-[#E3F6DE]">Vision</span>
+              <h2 className="text-3xl font-bold">Être une référence de l&apos;emballage carton en Afrique centrale.</h2>
+              <ul>
+                {visionGoals.map((g) => (
+                  <li key={g} className="border-b border-white/25 py-3.5">
+                    {g}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <h2 className="mt-6 text-center text-[40px] font-bold">Nos valeurs</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {values.map((v) => (
+              <div key={v.title} className="flex flex-col gap-2.5 rounded-3xl border border-line bg-white p-6">
+                <span className="h-11 w-11 rounded-full" style={{ background: v.color }} />
+                <h3 className="text-[22px] font-bold">{v.title}</h3>
+                <p className="text-sm leading-relaxed text-ink">{v.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto flex max-w-[1240px] flex-col gap-6 px-8 py-20">
+        <h2 className="text-[40px] font-bold">Nos réalisations</h2>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {gallery.map((g) => (
+            <Image key={g.src} src={g.src} alt={g.alt} width={g.w} height={g.h} className="h-[220px] w-full rounded-[20px] object-cover" />
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

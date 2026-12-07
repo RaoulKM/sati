@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Identité SATI : couleurs relevées sur le logo officiel */
+@theme {
+  --color-navy: #1e2e55;
+  --color-navy-line: #33416b;
+  --color-ink: #46506b;
+  --color-muted: #5a6482;
+  --color-mist: #f4f6fa;
+  --color-line: #e3e7f0;
+  --color-sati-red: #ed1c24;
+  --color-sati-yellow: #fcdb5e;
+  --color-sati-green: #4cbd38;
+  --color-sati-blue: #52afe6;
+  --color-sati-magenta: #ec008c;
+  /* variantes plus foncées, lisibles en texte et sur boutons */
+  --color-green-ink: #2e7d22;
+  --color-magenta-ink: #c2006f;
+  --color-blue-ink: #1f6fa3;
+
+  --font-display: var(--font-baloo), system-ui, sans-serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.08;
+}
+
+/* Courbe bleu nuit reprise de la couverture de la brochure */
+.hero-curve {
+  border-radius: 0 0 50% 50% / 0 0 70px 70px;
+}
+
+.kicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-sati-blue);
+  outline-offset: 2px;
+}
