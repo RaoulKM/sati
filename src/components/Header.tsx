@@ -5,7 +5,7 @@ import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import BrandStripe from "./BrandStripe";
-import CartonMenu, { CartonButton } from "./CartonMenu";
+import MobileMenu, { Burger } from "./MobileMenu";
 import IsoBadge from "./IsoBadge";
 import Logo from "./Logo";
 import LangSwitch from "./LangSwitch";
@@ -21,7 +21,7 @@ export default function Header({ lang }: { lang: Lang }) {
   const addr = addressOf(lang);
   const [open, setOpen] = useState(false);
 
-  // Échap ferme le carton ; on bloque le défilement de la page tant qu'il est ouvert.
+  // Échap ferme le menu ; on bloque le défilement de la page tant qu'il est ouvert.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -50,7 +50,7 @@ export default function Header({ lang }: { lang: Lang }) {
           </span>
         </div>
       </div>
-      <header className="sticky top-0 z-40 bg-white/95 shadow-[0_2px_14px_rgba(30,46,85,.08)] backdrop-blur supports-[backdrop-filter]:bg-white/85">
+      <header className="sticky top-0 z-40 bg-white shadow-[0_2px_14px_rgba(30,46,85,.08)]">
         <div className="relative mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-2.5 sm:px-8 sm:py-3">
           <Logo lang={lang} />
           <nav aria-label={u.mainNav} className="hidden items-center gap-7 lg:flex">
@@ -82,9 +82,9 @@ export default function Header({ lang }: { lang: Lang }) {
             >
               <Send size={17} aria-hidden="true" /> {u.quote}
             </Link>
-            <CartonButton lang={lang} open={open} onToggle={() => setOpen(!open)} />
+            <Burger lang={lang} open={open} onClick={() => setOpen(!open)} className="lg:hidden" />
           </div>
-          <CartonMenu lang={lang} open={open} onClose={() => setOpen(false)} isActive={isActive} />
+          <MobileMenu lang={lang} open={open} onClose={() => setOpen(false)} isActive={isActive} />
         </div>
         <BrandStripe />
       </header>
