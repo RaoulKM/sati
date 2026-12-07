@@ -32,8 +32,8 @@ export default function LegalLayout({
   return (
     <>
       <PageHero crumb={`${u.legalLayout.home} / ${title}`} title={title} intro={intro} />
-      <div className="mx-auto grid max-w-[1240px] gap-8 px-5 py-12 sm:px-8 md:py-16 lg:grid-cols-[260px_1fr] lg:gap-14">
-        <aside className="lg:sticky lg:top-28 lg:self-start">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-8 px-5 py-12 sm:px-8 md:py-16 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
+        <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
           <nav aria-label={u.legalLayout.nav} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:flex-col lg:px-0">
             {pages.map(({ key, label, icon: Icon }) => {
               const on = key === current;
