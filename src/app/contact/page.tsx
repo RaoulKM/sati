@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import MapEmbed from "@/components/MapEmbed";
 import IsoBadge from "@/components/IsoBadge";
 import PageHero from "@/components/PageHero";
 import QuoteForm from "@/components/QuoteForm";
@@ -30,15 +32,15 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
         intro="Décrivez votre besoin : un conseiller SATI vous répond avec une proposition chiffrée."
       />
 
-      <section className="relative mx-auto -mt-14 flex max-w-[1240px] flex-wrap items-start gap-7 px-8 pb-[72px]">
-        <div className="min-w-0 flex-[1_1_660px] rounded-[28px] bg-white p-9 shadow-[0_24px_60px_rgba(30,46,85,.14)]">
+      <section className="relative mx-auto -mt-14 flex max-w-[1240px] flex-wrap items-start gap-7 px-5 sm:px-8 pb-12 md:pb-[72px]">
+        <div className="min-w-0 flex-[1_1_660px] rounded-[24px] bg-white p-5 sm:rounded-[28px] sm:p-9 shadow-[0_24px_60px_rgba(30,46,85,.14)]">
           <Suspense fallback={<QuoteForm />}>
             <FormWithProduct searchParams={searchParams} />
           </Suspense>
         </div>
         <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5">
           <div className="flex flex-col gap-1.5 rounded-3xl border border-line border-l-8 border-l-sati-red bg-white p-6">
-            <strong className="font-display text-[22px]">Adresse</strong>
+            <strong className="flex items-center gap-2 font-display text-[22px]"><MapPin size={22} className="text-sati-red" aria-hidden="true" />Adresse</strong>
             <span className="text-ink">
               {contact.address}
               <br />
@@ -46,7 +48,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             </span>
           </div>
           <div className="flex flex-col gap-1.5 rounded-3xl border border-line border-l-8 border-l-sati-green bg-white p-6">
-            <strong className="font-display text-[22px]">Téléphones</strong>
+            <strong className="flex items-center gap-2 font-display text-[22px]"><Phone size={22} className="text-green-ink" aria-hidden="true" />Téléphones</strong>
             {contact.phones.map((p) => (
               <a key={p} href={`tel:+237${p.replace(/\D/g, "").replace(/^237/, "")}`} className="text-ink hover:text-magenta-ink">
                 {p}
@@ -54,7 +56,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             ))}
           </div>
           <div className="flex flex-col gap-1.5 rounded-3xl border border-line border-l-8 border-l-sati-blue bg-white p-6">
-            <strong className="font-display text-[22px]">E-mail</strong>
+            <strong className="flex items-center gap-2 font-display text-[22px]"><Mail size={22} className="text-blue-ink" aria-hidden="true" />E-mail</strong>
             {contact.emails.map((m) => (
               <a key={m} href={`mailto:${m}`} className="text-ink hover:text-magenta-ink">
                 {m}
@@ -68,14 +70,8 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
         </aside>
       </section>
 
-      <section className="mx-auto max-w-[1240px] px-8 pb-[88px]">
-        <iframe
-          title="Plan d'accès SATI SARL, Akwa, Douala"
-          src="https://www.google.com/maps?q=Palais+Dika+Akwa+Douala&output=embed"
-          className="h-[360px] w-full rounded-[28px] border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+      <section className="mx-auto max-w-[1240px] px-5 sm:px-8 pb-14 md:pb-[88px]">
+        <MapEmbed />
       </section>
     </>
   );

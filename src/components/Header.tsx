@@ -1,76 +1,90 @@
 "use client";
 
 import Link from "next/link";
+import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BrandStripe from "./BrandStripe";
+import CartonMenu, { CartonButton } from "./CartonMenu";
 import IsoBadge from "./IsoBadge";
 import Logo from "./Logo";
-import { contact, navLinks } from "@/data/site";
+import LangSwitch from "./LangSwitch";
+import { addressOf, contact } from "@/data/site";
+import { href, type Lang, type RouteKey } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
 
-export default function Header() {
+const navKeys: RouteKey[] = ["home", "products", "quality", "about"];
+
+export default function Header({ lang }: { lang: Lang }) {
   const pathname = usePathname();
+  const u = ui[lang];
+  const addr = addressOf(lang);
   const [open, setOpen] = useState(false);
+
+  // Échap ferme le carton ; on bloque le défilement de la page tant qu'il est ouvert.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "";
+    };
+  }, [open]);
+
+  const isActive = (to: string) => (to === "/" || to === "/en" ? pathname === to : pathname.startsWith(to));
 
   return (
     <>
-      <div className="bg-navy text-[13px] text-[#D5DBEA]">
+      <div className="hidden bg-navy text-[13px] text-[#D5DBEA] md:block">
         <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-3 px-8 py-2">
-          <span>
-            {contact.address} · {contact.postal.replace(", Cameroun", "")}
+          <span className="flex items-center gap-1.5">
+            <MapPin size={14} aria-hidden="true" />
+            {addr.address} · {addr.postal.replace(/, Camero(u)?n$/, "")}
           </span>
           <span className="flex flex-wrap gap-5">
-            <a href="tel:+237233420370" className="text-[#D5DBEA] hover:text-white">{contact.phones[0]}</a>
-            <a href="tel:+237691834286" className="text-[#D5DBEA] hover:text-white">{contact.phones[1]}</a>
-            <a href={`mailto:${contact.emails[0]}`} className="text-[#D5DBEA] hover:text-white">{contact.emails[0]}</a>
+            <a href="tel:+237233420370" className="flex items-center gap-1.5 text-[#D5DBEA] hover:text-white"><Phone size={14} aria-hidden="true" />{contact.phones[0]}</a>
+            <a href="tel:+237691834286" className="flex items-center gap-1.5 text-[#D5DBEA] hover:text-white"><Phone size={14} aria-hidden="true" />{contact.phones[1]}</a>
+            <a href={`mailto:${contact.emails[0]}`} className="flex items-center gap-1.5 text-[#D5DBEA] hover:text-white"><Mail size={14} aria-hidden="true" />{contact.emails[0]}</a>
           </span>
         </div>
       </div>
-      <header className="sticky top-0 z-40 bg-white shadow-[0_2px_14px_rgba(30,46,85,.08)]">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-8 py-3">
-          <Logo />
-          <button
-            type="button"
-            className="rounded-full border-2 border-navy px-4 py-2 font-semibold md:hidden"
-            aria-expanded={open}
-            aria-controls="menu-principal"
-            onClick={() => setOpen(!open)}
-          >
-            Menu
-          </button>
-          <nav
-            id="menu-principal"
-            aria-label="Navigation principale"
-            className={`${open ? "flex" : "hidden"} w-full flex-col gap-2 md:flex md:w-auto md:flex-row md:items-center md:gap-8`}
-          >
-            {navLinks.map((l) => {
-              const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
+      <header className="sticky top-0 z-40 bg-white/95 shadow-[0_2px_14px_rgba(30,46,85,.08)] backdrop-blur supports-[backdrop-filter]:bg-white/85">
+        <div className="relative mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-2.5 sm:px-8 sm:py-3">
+          <Logo lang={lang} />
+          <nav aria-label={u.mainNav} className="hidden items-center gap-7 lg:flex">
+            {navKeys.map((key) => {
+              const to = href(lang, key);
+              const active = isActive(to);
               return (
                 <Link
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
+                  key={key}
+                  href={to}
                   aria-current={active ? "page" : undefined}
                   className={`border-b-[3px] py-2.5 text-[15px] font-semibold ${
                     active ? "border-sati-green text-navy" : "border-transparent text-ink hover:text-magenta-ink"
                   }`}
                 >
-                  {l.label}
+                  {u.nav[key as keyof typeof u.nav]}
                 </Link>
               );
             })}
           </nav>
-          <div className="hidden items-center gap-3 md:flex">
-            <Link href="/qualite" aria-label="Certifié ISO 9001:2015">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link href={href(lang, "quality")} aria-label={u.isoAria} className="hidden xl:block">
               <IsoBadge size={52} />
             </Link>
+            <LangSwitch lang={lang} />
             <Link
-              href="/contact"
-              className="rounded-full bg-green-ink px-5 py-3 text-[15px] font-semibold text-white hover:bg-navy hover:text-white"
+              href={href(lang, "contact")}
+              className="hidden items-center gap-2 rounded-full bg-green-ink px-5 py-3 text-[15px] font-semibold text-white hover:bg-navy hover:text-white md:flex"
             >
-              Demander un devis
+              <Send size={17} aria-hidden="true" /> {u.quote}
             </Link>
+            <CartonButton lang={lang} open={open} onToggle={() => setOpen(!open)} />
           </div>
+          <CartonMenu lang={lang} open={open} onClose={() => setOpen(false)} isActive={isActive} />
         </div>
         <BrandStripe />
       </header>

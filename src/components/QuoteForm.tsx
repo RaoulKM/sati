@@ -1,22 +1,26 @@
 "use client";
 
 import Image from "next/image";
+import { CircleAlert, Loader2, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { products } from "@/data/site";
+import { localize, products } from "@/data/site";
+import type { Lang } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
 
 const field =
-  "rounded-[14px] border-[1.5px] border-[#D7DCE8] bg-white px-4 py-3.5 text-[15px] text-navy focus:border-navy";
-const label = "flex flex-col gap-2 text-sm font-semibold";
+  "w-full min-w-0 rounded-[14px] border-[1.5px] border-[#D7DCE8] bg-white px-4 py-3.5 text-base text-navy focus:border-navy";
+const label = "flex min-w-0 flex-col gap-2 text-sm font-semibold";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export default function QuoteForm({ defaultProduct }: { defaultProduct?: string }) {
+export default function QuoteForm({ defaultProduct, lang }: { defaultProduct?: string; lang: Lang }) {
+  const f = ui[lang].form;
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
-    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const data = { ...Object.fromEntries(new FormData(e.currentTarget)), langue: lang };
     try {
       const res = await fetch("/api/devis", {
         method: "POST",
@@ -33,16 +37,16 @@ export default function QuoteForm({ defaultProduct }: { defaultProduct?: string 
     return (
       <div className="flex flex-col items-start gap-3.5 py-5">
         <Image src="/images/sati-logo.png" alt="" width={72} height={72} />
-        <h2 className="text-[34px] font-bold">
-          Merci ! <span className="text-green-ink">Votre demande est bien reçue.</span>
+        <h2 className="text-[28px] font-bold md:text-[34px]">
+          {f.thanks} <span className="text-green-ink">{f.received}</span>
         </h2>
-        <p className="leading-relaxed text-ink">Un conseiller vous recontacte rapidement. Ensemble, emballons vos succès.</p>
+        <p className="leading-relaxed text-ink">{f.followUp}</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
           className="cursor-pointer rounded-full border-2 border-navy bg-white px-5 py-3 font-semibold text-navy"
         >
-          Nouvelle demande
+          {f.again}
         </button>
       </div>
     );
@@ -50,57 +54,59 @@ export default function QuoteForm({ defaultProduct }: { defaultProduct?: string 
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
-      <h2 className="text-3xl font-bold sm:col-span-2">Demande de devis</h2>
+      <h2 className="text-[26px] font-bold sm:col-span-2 sm:text-3xl">{f.title}</h2>
       <label className={label}>
-        Nom et prénom
+        {f.name}
         <input name="nom" type="text" required autoComplete="name" className={field} />
       </label>
       <label className={label}>
-        Entreprise
+        {f.company}
         <input name="entreprise" type="text" autoComplete="organization" className={field} />
       </label>
       <label className={label}>
-        Téléphone
+        {f.phone}
         <input name="telephone" type="tel" required autoComplete="tel" className={field} />
       </label>
       <label className={label}>
-        E-mail
+        {f.email}
         <input name="email" type="email" autoComplete="email" className={field} />
       </label>
       <label className={label}>
-        Produit
+        {f.product}
         <select name="produit" defaultValue={defaultProduct ?? products[0].slug} className={field}>
           {products.map((p) => (
             <option key={p.slug} value={p.slug}>
-              {p.title}
+              {localize(p, lang).title}
             </option>
           ))}
-          <option value="sur-mesure">Sur mesure</option>
+          <option value="sur-mesure">{f.custom}</option>
         </select>
       </label>
       <label className={label}>
-        Cannelure
+        {f.flute}
         <select name="cannelure" className={field}>
-          <option>Simple cannelure</option>
-          <option>Double cannelure</option>
-          <option>Je ne sais pas</option>
+          {f.flutes.map((o) => (
+            <option key={o}>{o}</option>
+          ))}
         </select>
       </label>
       <label className={`${label} sm:col-span-2`}>
-        Quantité, dimensions, impression, délai
+        {f.message}
         <textarea name="message" rows={4} required className={field} />
       </label>
       {status === "error" && (
-        <p role="alert" className="font-semibold text-sati-red sm:col-span-2">
-          L&apos;envoi a échoué. Réessayez ou appelez-nous au 691 83 42 86.
+        <p role="alert" className="flex items-start gap-2 font-semibold text-sati-red sm:col-span-2">
+          <CircleAlert size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
+          {f.error}
         </p>
       )}
       <button
         type="submit"
         disabled={status === "sending"}
-        className="cursor-pointer rounded-full bg-green-ink py-4 text-base font-semibold text-white hover:bg-navy disabled:opacity-60 sm:col-span-2"
+        className="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-green-ink py-4 text-base font-semibold text-white hover:bg-navy disabled:opacity-60 sm:col-span-2"
       >
-        {status === "sending" ? "Envoi en cours…" : "Envoyer ma demande"}
+        {status === "sending" ? <Loader2 size={20} className="animate-spin" aria-hidden="true" /> : <Send size={20} aria-hidden="true" />}
+        {status === "sending" ? f.sending : f.send}
       </button>
     </form>
   );
