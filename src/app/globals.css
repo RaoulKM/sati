@@ -65,24 +65,30 @@ html {
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
 }
+
 body {
   overflow-x: clip;
 }
+
 h1,
 h2,
 h3 {
   text-wrap: balance;
 }
+
 p {
   text-wrap: pretty;
 }
+
 .hero-curve-lg {
   border-radius: 0 0 50% 50% / 0 0 44px 44px;
 }
+
 @media (min-width: 768px) {
   .hero-curve {
     border-radius: 0 0 50% 50% / 0 0 70px 70px;
   }
+
   .hero-curve-lg {
     border-radius: 0 0 50% 50% / 0 0 90px 90px;
   }
@@ -99,22 +105,28 @@ p {
     width 0.3s ease,
     opacity 0.2s;
 }
+
 .burger:hover .burger-bar-2 {
   width: 1.5rem;
 }
+
 .burger:hover .burger-bar-3 {
   width: 1.5rem;
 }
+
 .burger[data-open="true"] .burger-bar {
   width: 1.5rem;
 }
+
 .burger[data-open="true"] .burger-bar-1 {
   transform: translateY(6.75px) rotate(45deg);
 }
+
 .burger[data-open="true"] .burger-bar-2 {
   opacity: 0;
   transform: translateX(8px);
 }
+
 .burger[data-open="true"] .burger-bar-3 {
   transform: translateY(-6.75px) rotate(-45deg);
 }
@@ -127,6 +139,7 @@ p {
     clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1),
     visibility 0s 0.5s;
 }
+
 .mobile-menu[data-open="true"] {
   visibility: visible;
   clip-path: circle(150% at calc(100% - 38px) 34px);
@@ -134,6 +147,7 @@ p {
     clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1),
     visibility 0s;
 }
+
 .menu-item {
   opacity: 0;
   transform: translateY(18px);
@@ -141,6 +155,7 @@ p {
     opacity 0.2s,
     transform 0.2s;
 }
+
 .mobile-menu[data-open="true"] .menu-item {
   opacity: 1;
   transform: none;
@@ -148,6 +163,7 @@ p {
     opacity 0.45s calc(0.2s + var(--i, 0) * 0.06s),
     transform 0.55s calc(0.2s + var(--i, 0) * 0.06s) cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .menu-chip {
   display: flex;
   flex-direction: column;
@@ -162,10 +178,13 @@ p {
   color: var(--color-navy);
   transition: border-color 0.2s;
 }
+
 .menu-chip:hover {
   border-color: var(--color-navy);
 }
+
 @media (prefers-reduced-motion: reduce) {
+
   .mobile-menu,
   .menu-item,
   .burger-bar {
@@ -183,9 +202,11 @@ p {
   text-align: center;
   transition: background-color 0.2s, color 0.2s;
 }
+
 .cookie-banner {
   animation: cookie-in 0.5s 0.6s both cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 @keyframes cookie-in {
   from {
     opacity: 0;
@@ -203,23 +224,28 @@ p {
     overlay 0.3s allow-discrete,
     display 0.3s allow-discrete;
 }
+
 .sati-dialog[open] {
   opacity: 1;
   transform: none;
 }
+
 @starting-style {
   .sati-dialog[open] {
     opacity: 0;
     transform: translateY(16px) scale(0.98);
   }
 }
+
 .sati-dialog::backdrop {
   transition:
     background-color 0.3s,
     overlay 0.3s allow-discrete,
     display 0.3s allow-discrete;
 }
+
 @media (max-width: 639px) {
+
   /* sur mobile, la fiche produit monte du bas comme un tiroir */
   .sati-sheet {
     margin: auto 0 0;
@@ -229,11 +255,14 @@ p {
     border-radius: 28px 28px 0 0;
     transform: translateY(40px);
   }
+
   .sati-sheet[open] {
     transform: none;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
+
   .sati-dialog,
   .cookie-banner {
     transition: none;
@@ -253,6 +282,7 @@ p {
   color: var(--color-navy);
   box-shadow: 0 4px 14px rgba(30, 46, 85, 0.15);
 }
+
 .modal-nav:disabled {
   cursor: default;
   opacity: 0.35;
@@ -264,9 +294,11 @@ p {
   font-weight: 600;
   text-underline-offset: 2px;
 }
+
 .legal a:hover {
   text-decoration: underline;
 }
+
 .legal ul {
   display: flex;
   flex-direction: column;
@@ -274,9 +306,11 @@ p {
   padding-left: 1.2rem;
   list-style: disc;
 }
+
 .legal ul li::marker {
   color: var(--color-sati-green);
 }
+
 .legal dl {
   display: grid;
   gap: 0.6rem 1.5rem;
@@ -284,28 +318,34 @@ p {
   background: var(--color-mist);
   padding: 1.1rem 1.25rem;
 }
+
 @media (min-width: 640px) {
   .legal dl {
     grid-template-columns: 200px 1fr;
   }
 }
+
 .legal dt {
   font-weight: 600;
   color: var(--color-navy);
 }
+
 .legal dd {
   margin-bottom: 0.4rem;
 }
+
 @media (min-width: 640px) {
   .legal dd {
     margin-bottom: 0;
   }
 }
+
 .legal table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
 }
+
 .legal th,
 .legal td {
   border-bottom: 1px solid var(--color-line);
@@ -313,6 +353,7 @@ p {
   text-align: left;
   vertical-align: top;
 }
+
 .legal th {
   background: var(--color-mist);
   color: var(--color-navy);
@@ -323,14 +364,17 @@ p {
   .legal table thead {
     display: none;
   }
+
   .legal table tr {
     display: block;
     padding: 0.5rem 0;
     border-bottom: 1px solid var(--color-line);
   }
+
   .legal table tr:last-child {
     border-bottom: 0;
   }
+
   .legal table td {
     display: grid;
     grid-template-columns: 96px 1fr;
@@ -338,6 +382,7 @@ p {
     border: 0;
     padding: 0.35rem 0.9rem;
   }
+
   .legal table td::before {
     content: attr(data-label);
     font-weight: 600;
